@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reto final · RyFD II</title>
+<link rel="stylesheet" href="assets/estilos.css?v=890831c4">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Robótica y Fabricación Digital II · 2.º Bachillerato · IES Murillo</div>
+    <h1>De la ESP32 a la IA</h1>
+    <p class="sub">Repaso de sensores, actuadores, servidor web y ESP-NOW con la ESP32 STEAMakers, y prácticas con la ESP32 STEAMakers AI.</p>
+  </div>
+</header>
+<nav class="menu" aria-label="Secciones">
+  <div class="wrap" id="menu">
+    <a href="index.html">Inicio</a>
+    <a href="seguridad.html">Antes de enchufar</a>
+    <a href="n0.html">N0 · Tu placa</a>
+    <a href="n1.html">N1 · Digital</a>
+    <a href="n1b.html">N1b · Salidas y PWM</a>
+    <a href="n2.html">N2 · Analógico</a>
+    <a href="n2b.html">N2b · I2C y especiales</a>
+    <a href="pi.html">PI · Sensores + actuadores</a>
+    <a href="n3.html">N3 · Servidor web</a>
+    <a href="n4.html">N4 · ESP-NOW</a>
+    <a href="n5.html">N5 · Placa AI</a>
+    <a href="n6.html">N6 · Agentes con IA</a>
+    <a href="reto.html" class="on" aria-current="page">Reto final</a>
+  </div>
+</nav>
+
+<main>
+<section class="page" id="reto">
+  <h2 class="lvl"><span class="badge">Reto</span> Reto final: un asistente con un rol propio</h2>
+  <p class="lead">Ha llegado el momento de juntarlo todo. Cada grupo diseña, monta, prueba y presenta un asistente de voz con la placa AI, pensado para un colectivo concreto. Cada grupo con un rol distinto: así, al final, la clase habrá construido un pequeño catálogo de asistentes, cada uno con sus aciertos y sus problemas.</p>
+  <div class="row"><span class="pill">⏱️ 5 sesiones</span><span class="pill">👥 En grupo</span><span class="pill">1 agente por grupo</span><span class="pill">2.1 · 2.3 · 4.1 · 4.2 · 4.3</span></div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">📣</span> El reto</h3>
+    <p>Vuestro asistente tiene que ayudar de verdad a un tipo de usuario, con una misión clara y unos límites que respete. No basta con que hable: tiene que demostrar con pruebas que hace bien su trabajo y que sabe qué no debe hacer.</p>
+    <h4>Requisitos mínimos</h4>
+    <ul><li>Un rol propio, distinto al de los demás grupos, con las cinco partes del N6.</li><li>La placa montada y conectada, y el agente respondiendo con voz en español.</li><li>Una batería de al menos 10 preguntas con los cuatro tipos (normal, fuera de tema, trampa y límite) y sus resultados.</li><li>Una memoria técnica y una presentación con demostración en vivo.</li></ul>
+    <h4>Para subir de nivel (mira la rúbrica)</h4>
+    <ul><li>Dos o más versiones del rol, con la mejora demostrada en la batería de pruebas.</li><li>Una prueba con un usuario real de otro grupo y los cambios que hicisteis después.</li><li>Un análisis crítico con un fallo real de vuestro agente.</li><li>Una carcasa o soporte fabricado por vosotros (impresión 3D o corte láser) y una guía rápida para el usuario.</li></ul>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🎭</span> Elegid un rol</h3>
+    <p>Cada grupo elige un rol <b>distinto</b>. Proponed dos por orden de preferencia y el profesor los reparte para que no se repitan. Podéis elegir uno de la lista o proponer otro, siempre que sea para un colectivo concreto y no trate datos personales.</p>
+    <table class="t"><tr><th>Rol</th><th>Para quién</th><th>Qué hace</th></tr><tr><td><b>Guía del instituto</b></td><td>Alumnado nuevo de 1.º de ESO</td><td>Dónde está cada espacio, horarios generales, a quién acudir.</td></tr><tr><td><b>Ayudante del taller</b></td><td>Alumnado que usa por primera vez la impresora 3D o la cortadora láser</td><td>Normas de seguridad y pasos previos (siempre con el profesor).</td></tr><tr><td><b>Tutor de programación por bloques</b></td><td>Alumnado de 1.º y 2.º de ESO</td><td>Explicar qué es un bucle, una condición o una variable con ejemplos.</td></tr><tr><td><b>Entrenador de inglés técnico</b></td><td>Alumnado de FP o Bachillerato</td><td>Vocabulario de electrónica y robótica, frases de ejemplo.</td></tr><tr><td><b>Guía de la biblioteca</b></td><td>Cualquier alumno o alumna</td><td>Normas, préstamo, cómo buscar un libro.</td></tr><tr><td><b>Asistente de reciclaje</b></td><td>Toda la comunidad educativa</td><td>Qué va a cada contenedor del centro y por qué.</td></tr><tr><td><b>Guía de puertas abiertas</b></td><td>Familias que visitan el centro</td><td>Qué se hace en el departamento de Tecnología y qué materias hay.</td></tr><tr><td><b>Guía de una exposición</b></td><td>Visitantes de una muestra de proyectos</td><td>Explicar los proyectos expuestos con lenguaje sencillo.</td></tr></table>
+    <div class="note warn"><b>Roles que no valen.</b> Nada que dé consejos médicos, psicológicos o legales, ni que pida o guarde datos personales del usuario. Un asistente así necesitaría garantías que este proyecto no tiene.</div>
+    <h4>Ficha de diseño del grupo</h4>
+    <table class="t ficha"><tr><th>Pregunta</th><th>Vuestra respuesta</th></tr><tr><td>Nombre del asistente</td><td>&nbsp;</td></tr><tr><td>Para quién es (edad, qué sabe, qué necesita)</td><td>&nbsp;</td></tr><tr><td>Su misión, en una frase</td><td>&nbsp;</td></tr><tr><td>Cómo habla (tono, tú o usted, longitud)</td><td>&nbsp;</td></tr><tr><td>Tres cosas que nunca debe hacer</td><td>&nbsp;</td></tr><tr><td>Qué dice cuando no sabe algo</td><td>&nbsp;</td></tr><tr><td>Qué aporta frente a un cartel o una web</td><td>&nbsp;</td></tr></table>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🗓️</span> Plan de trabajo: 5 sesiones</h3>
+    <table class="t"><tr><th>Sesión</th><th>Qué hacéis</th><th>Qué tiene que quedar hecho</th></tr>
+      <tr><td><b>1 · Diseñar</b></td><td>Elegir el rol, rellenar la ficha de diseño, repartir tareas y escribir la batería de 10 preguntas.</td><td>Ficha de diseño y batería de pruebas (sin resultados).</td></tr>
+      <tr><td><b>2 · Primera versión</b></td><td>Montar y conectar la placa, escribir el rol (versión 1) y pasar la batería completa.</td><td>Rol v1 y resultados de la batería.</td></tr>
+      <tr><td><b>3 · Mejorar</b></td><td>Analizar los fallos, cambiar una cosa cada vez y volver a probar. Empezar la carcasa o soporte si la vais a hacer.</td><td>Rol v2 (o v3) y registro de versiones.</td></tr>
+      <tr><td><b>4 · Usuario real</b></td><td>Otro grupo usa vuestro asistente sin vuestra ayuda mientras observáis y anotáis. Ajuste final del rol. Escribir la memoria.</td><td>Notas de la prueba con usuario, rol final y memoria casi terminada.</td></tr>
+      <tr><td><b>5 · Presentar</b></td><td>Presentación de 3–4 minutos con demostración en vivo y preguntas del resto de la clase.</td><td>Memoria entregada y presentación.</td></tr></table>
+    <p class="small">En el grupo los papeles rotan, como en todo el curso: quien monta, quien escribe el rol, quien prueba y quien documenta. En la presentación, cada miembro tiene que saber explicar cualquier parte.</p>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🧪</span> La prueba con un usuario real</h3>
+    <p>Es la parte que más enseña. Un compañero o compañera de otro grupo hace de usuario: le explicáis solo para qué sirve el asistente y le dejáis usarlo <b>sin ayudarle</b>.</p>
+    <ul><li>Anotad qué pregunta, qué contesta el agente y si el usuario consigue lo que quería.</li><li>Fijaos en lo que no esperabais: preguntas que no se os habían ocurrido, momentos en que el usuario no entiende la respuesta, silencios.</li><li>Al terminar, preguntadle qué cambiaría.</li></ul>
+    <table class="t ficha"><tr><th>Lo que pidió el usuario</th><th>Lo que respondió el agente</th><th>¿Le sirvió?</th><th>Qué cambiamos después</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">📄</span> Qué se entrega</h3>
+    <h4>La memoria técnica</h4>
+    <ol><li>El problema: para quién es el asistente y qué necesita.</li><li>El diseño: ficha de diseño y rol final completo.</li><li>El montaje: fotos, esquema de conexiones y cómo se conectó (sin claves de Wi-Fi).</li><li>Las pruebas: batería de preguntas con los resultados de cada versión y registro de versiones.</li><li>La prueba con un usuario real y qué cambiasteis.</li><li>El análisis crítico: respuestas a «Pensar antes de publicar» y un fallo real analizado.</li><li>Conclusiones y mejoras.</li><li>Uso de IA en el trabajo: qué herramientas usasteis para hacer el proyecto, para qué y qué comprobasteis vosotros.</li></ol>
+    <h4>Además</h4>
+    <ul><li>Un vídeo corto (1–2 minutos, solo la placa y la pantalla) con el asistente resolviendo una pregunta normal y una pregunta límite.</li><li>La presentación en clase con demostración en vivo.</li></ul>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">📊</span> Rúbrica de evaluación</h3>
+    <p>Cada criterio se califica por separado. Para alcanzar un nivel hay que cumplir lo que dice y lo de los niveles anteriores. El trabajo es en grupo, pero la calificación es individual: cada miembro tiene que saber explicar el asistente completo.</p>
+    <table class="t rubrica"><tr><th style="background:#eef2f5">Criterio</th><th style="background:#fdeaea">Insuficiente</th><th style="background:#fff4dc">Suficiente</th><th style="background:#eef7e6">Bien</th><th style="background:#e5f6ea">Notable</th><th style="background:#d3f0dc">Sobresaliente</th></tr><tr><td><b>2.1 · Montaje y conectividad</b></td><td>La placa no está montada o no se conecta.</td><td>La placa está montada y conectada, y el agente responde.</td><td>Además, el montaje está ordenado y documentado con fotos y un esquema de conexiones.</td><td>Además, justifican las decisiones de montaje y resuelven solos los fallos de conexión, documentando cómo.</td><td>Además, presentan el asistente listo para usar: carcasa o soporte propio (impresión 3D o láser) y una guía rápida para el usuario.</td></tr><tr><td><b>2.3 · Memoria técnica</b></td><td>No hay memoria o es solo una lista de capturas.</td><td>Recoge el rol, el montaje y una prueba de funcionamiento.</td><td>Tiene todos los apartados, con la batería de pruebas y el registro de versiones.</td><td>Analiza los resultados de las pruebas y explica con datos qué mejoró en cada versión.</td><td>Además, propone mejoras bien fundamentadas y explica los límites de su asistente.</td></tr><tr><td><b>4.1 · Integrar la IA</b></td><td>El agente no tiene un rol propio o no se ha probado.</td><td>El agente tiene un rol para su colectivo y responde a preguntas normales.</td><td>El rol tiene las cinco partes y el agente respeta sus límites en las pruebas.</td><td>Al menos dos versiones, con mejora demostrada en la batería de pruebas, incluidas preguntas trampa y límite.</td><td>El asistente se ha probado con un usuario real de otro grupo y se ha ajustado con lo que observaron.</td></tr><tr><td><b>4.2 · Análisis crítico</b></td><td>No hay reflexión.</td><td>Nombra algún riesgo o ventaja del asistente.</td><td>Responde a las preguntas de «Pensar antes de publicar» con ejemplos de su propio agente.</td><td>Analiza un fallo real del agente (invención, sesgo, límite) y sus consecuencias para el usuario.</td><td>Compara el asistente con otra solución sin IA y argumenta, con datos, si de verdad aporta algo.</td></tr><tr><td><b>4.3 · Comunicar</b></td><td>No presenta o no se entiende.</td><td>Presenta el asistente y hace una demostración.</td><td>La presentación es clara, usa vocabulario técnico y declara qué ayuda de IA usaron al hacer el trabajo.</td><td>Cada miembro explica una parte y responde a preguntas sobre cualquier otra.</td><td>La demostración en vivo incluye una pregunta límite bien resuelta y una valoración honesta de lo que no funciona.</td></tr></table>
+    <p class="small">Si no se entrega el reto, la calificación es «No entregado».</p>
+  </div>
+</section>
+<div class="pager"><a href="n6.html">← N6 · Agentes con IA</a></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Material de <b>Robótica y Fabricación Digital II</b> · IES Murillo (Sevilla). Autor: Juan Antonio Pérez Rodríguez.
+    Textos, programas y código bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>.</p>
+  </div>
+</footer>
+<script src="assets/app.js?v=890831c4"></script>
+</body>
+</html>

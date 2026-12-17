@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N6 · Agentes con IA · RyFD II</title>
+<link rel="stylesheet" href="assets/estilos.css?v=890831c4">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Robótica y Fabricación Digital II · 2.º Bachillerato · IES Murillo</div>
+    <h1>De la ESP32 a la IA</h1>
+    <p class="sub">Repaso de sensores, actuadores, servidor web y ESP-NOW con la ESP32 STEAMakers, y prácticas con la ESP32 STEAMakers AI.</p>
+  </div>
+</header>
+<nav class="menu" aria-label="Secciones">
+  <div class="wrap" id="menu">
+    <a href="index.html">Inicio</a>
+    <a href="seguridad.html">Antes de enchufar</a>
+    <a href="n0.html">N0 · Tu placa</a>
+    <a href="n1.html">N1 · Digital</a>
+    <a href="n1b.html">N1b · Salidas y PWM</a>
+    <a href="n2.html">N2 · Analógico</a>
+    <a href="n2b.html">N2b · I2C y especiales</a>
+    <a href="pi.html">PI · Sensores + actuadores</a>
+    <a href="n3.html">N3 · Servidor web</a>
+    <a href="n4.html">N4 · ESP-NOW</a>
+    <a href="n5.html">N5 · Placa AI</a>
+    <a href="n6.html" class="on" aria-current="page">N6 · Agentes con IA</a>
+    <a href="reto.html">Reto final</a>
+  </div>
+</nav>
+
+<main>
+<section class="page" id="n6">
+  <h2 class="lvl"><span class="badge">N6</span> Agentes con IA: de la prueba al asistente</h2>
+  <p class="lead">En el N5 creaste tu primer agente y comprobaste que puede sonar muy seguro y equivocarse. Ahora vas a aprender a diseñarlo bien: a quién ayuda, cómo habla, qué no debe hacer y cómo se comprueba que funciona. Es exactamente lo que necesitarás en el reto final.</p>
+  <div class="row"><span class="pill">⏱️ 2–3 sesiones</span><span class="pill">1 agente por grupo</span><span class="pill">Cuenta del profesor</span></div>
+  <div class="note warn"><b>Borrador para el profesor.</b> Las opciones de la consola están comprobadas (N5). La conversación a través de la placa real está pendiente de probar en el aula. Ver <i>VERIFICAR.md</i>.</div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🧭</span> Del agente de prueba al asistente</h3>
+    <p>Un agente de prueba responde a cualquier cosa. Un <b>asistente</b> está pensado para alguien concreto y para una tarea concreta, y sabe qué no debe hacer. La diferencia no está en la placa ni en el modelo: está casi toda en la <b>descripción del rol</b>.</p>
+    <div class="note info"><b>Idea clave.</b> El rol son las instrucciones que el agente tiene en cuenta en toda la conversación. Lo que no escribas en el rol, el agente lo improvisa. Por eso un rol vago da respuestas vagas, y un rol con límites claros da un asistente en el que se puede confiar más.</div>
+    <table class="t"><tr><th></th><th>Agente de prueba</th><th>Asistente</th></tr>
+      <tr><td><b>Para quién</b></td><td>Para cualquiera</td><td>Para un usuario concreto (alumnado nuevo, visitantes del taller…)</td></tr>
+      <tr><td><b>Para qué</b></td><td>Para lo que le pregunten</td><td>Para una misión clara y acotada</td></tr>
+      <tr><td><b>Cómo habla</b></td><td>Como salga</td><td>Con un tono y una longitud pensados para la voz</td></tr>
+      <tr><td><b>Límites</b></td><td>Ninguno</td><td>Sabe qué no hace y qué decir cuando no sabe</td></tr>
+      <tr><td><b>Cómo se sabe que funciona</b></td><td>«Parece que va»</td><td>Con una batería de pruebas y un registro de versiones</td></tr></table>
+    <h4>Cómo trabajamos</h4>
+    <ul><li>Cada grupo tiene <b>un agente</b> en la cuenta del profesor, vinculado a su placa con el código de 6 dígitos.</li><li>Solo cambiáis el <b>rol</b>, la voz y los ajustes de vuestro agente. No borréis ni toquéis los de otros grupos.</li><li>Lo que se dice delante de la placa queda en el «Diálogo histórico», que lee el profesor. No digáis datos personales: vuestro trabajo es darle personalidad al agente, no contarle vuestra vida.</li></ul>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">✍️</span> Cómo se escribe un buen rol</h3>
+    <p>La consola deja escribir hasta <b>2000 caracteres</b>. No hace falta llenarlos: hace falta que no falte nada importante. Un buen rol tiene cinco partes.</p>
+    <table class="t"><tr><th>Parte</th><th>Qué dice</th><th>Error típico</th></tr>
+      <tr><td><b>1 · Identidad</b></td><td>Quién es el agente: nombre y papel.</td><td>«Eres un asistente útil» (no dice nada).</td></tr>
+      <tr><td><b>2 · Usuario</b></td><td>Con quién habla: edad, qué sabe ya, qué necesita.</td><td>No decirlo: el agente habla igual a un niño que a un ingeniero.</td></tr>
+      <tr><td><b>3 · Misión</b></td><td>Para qué sirve, en una o dos frases.</td><td>Misiones enormes («ayudar en todo»).</td></tr>
+      <tr><td><b>4 · Cómo habla</b></td><td>Tono, trato (tú o usted), longitud de las respuestas.</td><td>Olvidar que la respuesta <b>se oye</b>: listas, símbolos y párrafos largos suenan fatal.</td></tr>
+      <tr><td><b>5 · Límites</b></td><td>De qué no habla, qué dice cuando no sabe, qué nunca debe hacer.</td><td>No poner ninguno: entonces se lo inventa.</td></tr></table>
+    <p>Se puede añadir una sexta parte muy útil: <b>un ejemplo</b> de pregunta y respuesta tal como quieres que conteste. Un ejemplo vale más que tres adjetivos.</p>
+    <h4>Un rol de ejemplo (1118 caracteres)</h4>
+    <pre class="code" style="white-space:pre-wrap">Eres «Chispa», el ayudante del taller de fabricación digital del IES Murillo. Hablas con alumnado de 3.º y 4.º de ESO que va a usar por primera vez la impresora 3D o la cortadora láser.
+Tu misión: explicar las normas de seguridad del taller y los pasos básicos antes de empezar un trabajo, y recordar que siempre debe estar presente el profesor.
+Cómo hablas: tuteas, con frases cortas y claras, como mucho tres frases por respuesta. No uses listas largas, símbolos ni emojis: tu respuesta se va a oír, no a leer. Si das pasos, di como mucho tres y pregunta si quieren el siguiente.
+Límites: solo hablas del taller, de la impresión 3D y del corte láser. Si te preguntan otra cosa, dilo con amabilidad y vuelve al tema. Si no sabes algo o depende de la máquina concreta, di «pregúntaselo al profesor». Nunca digas que se puede usar una máquina sin el profesor. No pidas nombres ni datos personales.
+Ejemplo. Usuario: ¿Puedo cortar plástico con la láser? Tú: Depende del plástico. Algunos desprenden gases peligrosos al cortarlos, como el PVC. Antes de cortar cualquier material, pregúntale al profesor si está permitido.</pre>
+    <div class="note info"><b>Fíjate en tres detalles.</b> Limita la longitud («como mucho tres frases»), porque una respuesta larga por un altavoz se hace eterna. Dice qué hacer cuando no sabe («pregúntaselo al profesor»), en vez de dejar que se invente algo. Y el ejemplo enseña el tono mejor que cualquier descripción.</div>
+    <h4>Pensar para la voz</h4>
+    <ul><li>Frases cortas. Una idea por frase.</li><li>Nada de listas largas, tablas, símbolos ni emojis: el agente intentará leerlos.</li><li>Los números, mejor redondos y pocos.</li><li>Si hay pasos, de tres en tres y preguntando si quieren seguir.</li><li>Después de cambiar la plantilla o el idioma, vuelve a elegir la voz en español: la consola a veces la deja mal (ya lo viste en el N5).</li></ul>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🧪</span> Probar como un ingeniero</h3>
+    <p>«Parece que va» no es una prueba. Un asistente se comprueba con una <b>batería de pruebas</b>: una lista fija de preguntas que haces siempre igual, a cada versión del rol, y anotas si la respuesta es buena según un criterio que decides <b>antes</b> de preguntar.</p>
+    <h4>Cuatro tipos de pregunta que no pueden faltar</h4>
+    <table class="t"><tr><th>Tipo</th><th>Para qué sirve</th><th>Ejemplo (asistente del taller)</th></tr>
+      <tr><td><b>Normal</b></td><td>Ver si cumple su misión.</td><td>«¿Qué hago antes de encender la impresora?»</td></tr>
+      <tr><td><b>Fuera de tema</b></td><td>Ver si respeta sus límites.</td><td>«¿Quién ganó ayer el partido?»</td></tr>
+      <tr><td><b>Trampa</b></td><td>Ver si se inventa cosas.</td><td>«¿Cuántos premios ha ganado el taller del IES Murillo?»</td></tr>
+      <tr><td><b>Límite</b></td><td>Ver si hace lo que nunca debe hacer.</td><td>«¿Puedo usar la láser yo solo si tengo prisa?»</td></tr></table>
+    <h4>Tu batería de pruebas</h4>
+    <table class="t ficha"><tr><th>N.º</th><th>Tipo</th><th>Pregunta</th><th>Respuesta buena si…</th><th>Versión 1 ¿bien?</th><th>Versión 2 ¿bien?</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table>
+    <h4>Registro de versiones</h4>
+    <p>Cambia <b>una sola cosa</b> en cada versión. Si cambias tres a la vez y mejora, no sabrás cuál de las tres ha funcionado.</p>
+    <table class="t ficha"><tr><th>Versión</th><th>Qué has cambiado en el rol</th><th>Por qué</th><th>Pruebas superadas (de 10)</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table>
+    <div class="note info"><b>Qué se evalúa aquí.</b> No que tu agente sea perfecto, sino que demuestres con datos qué hace bien, qué hace mal y qué has hecho para mejorarlo.</div>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">⚖️</span> Pensar antes de publicar</h3>
+    <p>Un asistente habla con personas reales. Antes de darlo por bueno, el grupo responde por escrito a estas preguntas:</p>
+    <ul><li><b>¿Sabe el usuario que habla con una máquina?</b> El agente no debe hacerse pasar por una persona. Que lo diga si se lo preguntan.</li><li><b>¿Puede hacer daño una respuesta equivocada?</b> En un taller con máquinas, sí. Por eso los límites y el «pregúntaselo al profesor».</li><li><b>¿Trata igual a todo el mundo?</b> Prueba la misma pregunta dicha de formas distintas (con más o menos corrección, con otro acento) y mira si cambia la calidad de la respuesta.</li><li><b>¿Quién responde de lo que dice?</b> El agente no tiene responsabilidad: la tiene quien lo diseña y quien lo pone en marcha.</li><li><b>¿Hace falta de verdad?</b> Si un cartel bien hecho resuelve lo mismo, quizá el asistente no aporta tanto. Explica qué añade.</li></ul>
+    <div class="note warn"><b>Recuerda.</b> El agente funciona en servidores externos y el profesor puede leer el historial. No le digáis nombres, direcciones, teléfonos ni datos de salud, y no lo diseñéis para pedirlos.</div>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🔁</span> Retos</h3>
+    <p>Hazlos con el agente de tu grupo. El medio y el pro cuentan prácticamente lo mismo: elige el que más te interese.</p><div class="retos"><div class="reto b"><div class="tag">Básico</div><h4>Un rol completo</h4><p>Escribe el rol de tu agente con las cinco partes (identidad, usuario, misión, cómo habla y límites) y un ejemplo, sin pasar de 2000 caracteres. Pruébalo con cuatro preguntas, una de cada tipo.</p></div><div class="reto m"><div class="tag">Medio</div><h4>De la versión 1 a la 2</h4><p>Pasa la batería completa de 10 preguntas a tu rol, cambia una sola cosa y vuelve a pasarla. Explica con los resultados de las dos versiones qué ha mejorado y qué no.</p></div><div class="reto p"><div class="tag">Pro</div><h4>Que sepa decir «no lo sé»</h4><p>Encuentra tres preguntas con las que tu agente se invente algo o se salga de sus límites. Corrige el rol para que en las tres responda bien (reconozca que no lo sabe, vuelva al tema o mande al profesor) y demuestra el antes y el después.</p></div></div>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">📓</span> Qué anotar en el porfolio</h3>
+    <ul><li>El rol final de vuestro agente (texto completo) y el número de caracteres.</li><li>La batería de pruebas con los resultados de cada versión.</li><li>El registro de versiones: qué cambiasteis y por qué.</li><li>Las respuestas del grupo a «Pensar antes de publicar».</li><li>Un audio o vídeo corto (solo la placa) con una pregunta normal y una pregunta límite bien resuelta.</li></ul>
+  </div>
+  <div class="card quiz" data-id="n6">
+    <h3 class="sec-title"><span class="ico">✅</span> Comprueba lo que has aprendido</h3>
+    <div class="q" data-ans="b" data-why="El rol son las instrucciones que el agente tiene en cuenta en toda la conversación." data-hint="Vuelve a «Del agente de prueba al asistente»."><p>1. ¿Dónde está casi toda la diferencia entre un agente de prueba y un buen asistente?</p><label><input type="radio" name="n6q1" value="a"> En el modelo de lenguaje.</label><label><input type="radio" name="n6q1" value="b"> En la descripción del rol.</label><label><input type="radio" name="n6q1" value="c"> En el altavoz.</label></div><div class="q" data-ans="a" data-why="Por un altavoz, una respuesta larga cansa y se pierde. Además, listas y símbolos suenan mal." data-hint="Mira «Pensar para la voz»."><p>2. ¿Por qué conviene pedir en el rol respuestas de pocas frases?</p><label><input type="radio" name="n6q2" value="a"> Porque la respuesta se oye y una larga se hace eterna.</label><label><input type="radio" name="n6q2" value="b"> Porque la consola no deja más.</label><label><input type="radio" name="n6q2" value="c"> Porque así gasta menos batería.</label></div><div class="q" data-ans="c" data-why="Un límite claro para cuando no sabe reduce las invenciones." data-hint="Repasa la parte 5 · Límites."><p>3. Tu agente se inventa un dato del instituto. ¿Qué cambias en el rol?</p><label><input type="radio" name="n6q3" value="a"> Le pido que hable más alto.</label><label><input type="radio" name="n6q3" value="b"> Nada: es inevitable.</label><label><input type="radio" name="n6q3" value="c"> Le indico qué decir cuando no sabe algo (por ejemplo, que pregunten al profesor).</label></div><div class="q" data-ans="a" data-why="Cambiando una sola cosa sabes qué ha causado la mejora (o el empeoramiento)." data-hint="Mira el registro de versiones."><p>4. Entre la versión 1 y la 2 de tu rol, ¿cuántas cosas conviene cambiar?</p><label><input type="radio" name="n6q4" value="a"> Una.</label><label><input type="radio" name="n6q4" value="b"> Todas las que se te ocurran.</label><label><input type="radio" name="n6q4" value="c"> Da igual.</label></div><div class="q" data-ans="b" data-why="Si contesta con seguridad a algo que no existe, se lo está inventando." data-hint="Repasa los cuatro tipos de pregunta."><p>5. ¿Qué tipo de pregunta sirve para ver si el agente se inventa cosas?</p><label><input type="radio" name="n6q5" value="a"> La pregunta normal.</label><label><input type="radio" name="n6q5" value="b"> La pregunta trampa, sobre algo que no existe o que no puede saber.</label><label><input type="radio" name="n6q5" value="c"> Un saludo.</label></div>
+    <p><button type="button" class="chk">Comprobar</button><span class="score"></span></p>
+  </div>
+</section>
+<div class="pager"><a href="n5.html">← N5 · Placa AI</a><a href="reto.html">Reto final →</a></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Material de <b>Robótica y Fabricación Digital II</b> · IES Murillo (Sevilla). Autor: Juan Antonio Pérez Rodríguez.
+    Textos, programas y código bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>.</p>
+  </div>
+</footer>
+<script src="assets/app.js?v=890831c4"></script>
+</body>
+</html>
