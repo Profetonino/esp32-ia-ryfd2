@@ -26,7 +26,7 @@
     <a href="pi.html">PI · Sensores + actuadores</a>
     <a href="n3.html" class="on" aria-current="page">N3 · Servidor web</a>
     <a href="n4.html">N4 · ESP-NOW</a>
-    <span class="soon" title="Próximamente">N5 · Placa AI</span>
+    <a href="n5.html">N5 · Placa AI</a>
     <span class="soon" title="Próximamente">N6 · Agentes con IA</span>
     <span class="soon" title="Próximamente">Reto final</span>
   </div>
@@ -37,6 +37,7 @@
   <h2 class="lvl"><span class="badge">N3</span> La placa como servidor web</h2>
   <p class="lead">Tu placa se conecta a la red del centro y se convierte en una pequeña página web: cualquier equipo puede abrirla y ver la temperatura y la humedad que mide un sensor DHT11, y también mandarle una orden. Es la base del internet de las cosas y el primer momento del curso en que tu montaje es visible para otras personas.</p>
   <div class="row"><span class="pill">⏱️ 3 sesiones</span><span class="pill">Sensor DHT11</span><span class="pill">Esquema → programa → reto</span></div>
+  <div class="note warn"><b>Borrador para el profesor.</b> Los bloques y las direcciones se han comprobado en el editor (el código generado es correcto), pero el montaje no se ha probado con la placa real ni con la red «AndaRed IoT». El kit de sensores para micro:bit no incluye un módulo DHT11: confirma que dispones de uno. Ver <i>VERIFICAR.md</i>.</div>
   <div class="card">
     <h3 class="sec-title"><span class="ico">🧠</span> Cómo funciona</h3>
 
@@ -78,6 +79,7 @@
     <table class="t"><tr><th>Lo que ves</th><th>Causa probable</th><th>Qué hacer</th></tr><tr><td>«No se puede acceder a este sitio» o tarda mucho</td><td>El equipo no está en la misma red, la placa no está conectada o la IP está mal copiada</td><td>Comprueba la red del equipo, mira la consola y copia la IP otra vez con cuidado</td></tr><tr><td>Aparece una página de resultados de Google</td><td>Falta «http://» al principio</td><td>Escríbelo delante de la IP</td></tr><tr><td>Error de conexión segura</td><td>Has escrito «https://»</td><td>Cámbialo por «http://»</td></tr><tr><td>La página sale, pero sin números o con valores raros</td><td>El DHT11 está mal conectado o se lee demasiado deprisa</td><td>Revisa G, V y S (S a IO26) y espera un segundo entre recargas</td></tr><tr><td>Funcionaba y ya no</td><td>La placa se ha reiniciado y tiene otra IP, o ha perdido tensión</td><td>Lee la IP de nuevo en la consola; prueba otro cable USB</td></tr></table>
     <h4>Compruébalo tú mismo</h4>
     <p>Dos pruebas rápidas para entender dónde está la página. <b>Prueba 1:</b> con la página abierta, desenchufa la placa y recarga. ¿Qué ocurre y por qué? <b>Prueba 2:</b> en la página abierta pulsa Ctrl+U (ver código fuente): verás el texto con etiquetas que fabricó la placa; el navegador es quien lo convierte en título y párrafos.</p>
+    <div class="note info"><b>Para el profesor (por comprobar).</b> No se ha verificado en el centro si los equipos del aula pueden llegar a las placas dentro de «AndaRed IoT» (aislamiento de clientes, segmentación de redes). Conviene probar con un equipo y con un móvil conectados a esa red antes de la primera sesión.</div>
     
   </div>
   <div class="card">

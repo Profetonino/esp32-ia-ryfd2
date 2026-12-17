@@ -9,7 +9,7 @@ Web: https://profetonino.github.io/esp32-ia-ryfd2/
 ```
 index.html          portada
 seguridad.html      normas de seguridad eléctrica
-n0.html … n4.html   niveles (N0, N1, N1b, N2, N2b, N3, N4) y pi.html (paneles IoT)
+n0.html … n5.html   niveles (N0, N1, N1b, N2, N2b, N3, N4, N5) y pi.html (paneles IoT)
 assets/             estilos.css y app.js (comunes a todas las páginas)
 img/                imágenes
 ```

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N5 · La ESP32 STEAMakers AI · RyFD II</title>
+<link rel="stylesheet" href="assets/estilos.css?v=890831c4">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="kicker">Robótica y Fabricación Digital II · 2.º Bachillerato · IES Murillo</div>
+    <h1>De la ESP32 a la IA</h1>
+    <p class="sub">Repaso de sensores, actuadores, servidor web y ESP-NOW con la ESP32 STEAMakers, y prácticas con la ESP32 STEAMakers AI.</p>
+  </div>
+</header>
+<nav class="menu" aria-label="Secciones">
+  <div class="wrap" id="menu">
+    <a href="index.html">Inicio</a>
+    <a href="seguridad.html">Antes de enchufar</a>
+    <a href="n0.html">N0 · Tu placa</a>
+    <a href="n1.html">N1 · Digital</a>
+    <a href="n1b.html">N1b · Salidas y PWM</a>
+    <a href="n2.html">N2 · Analógico</a>
+    <a href="n2b.html">N2b · I2C y especiales</a>
+    <a href="pi.html">PI · Sensores + actuadores</a>
+    <a href="n3.html">N3 · Servidor web</a>
+    <a href="n4.html">N4 · ESP-NOW</a>
+    <a href="n5.html" class="on" aria-current="page">N5 · Placa AI</a>
+    <span class="soon" title="Próximamente">N6 · Agentes con IA</span>
+    <span class="soon" title="Próximamente">Reto final</span>
+  </div>
+</nav>
+
+<main>
+<section class="page" id="n5">
+  <h2 class="lvl"><span class="badge">N5</span> La placa ESP32 STEAMakers AI</h2>
+  <p class="lead">Ya sabes leer sensores, mover actuadores y comunicar placas. Ahora llega el objetivo del curso: una placa con micrófono, altavoz y pantalla que conversa con un agente de inteligencia artificial. Aquí la montas, la conectas y hablas con tu primer agente, y empiezas a preguntarte hasta dónde puedes fiarte de él.</p>
+  <div class="row"><span class="pill">⏱️ 3–4 sesiones</span><span class="pill">1 kit por grupo</span><span class="pill">Necesita Wi-Fi de 2,4 GHz</span></div>
+  <div class="note warn"><b>Borrador para el profesor.</b> La información procede del manual de la placa y de la web del fabricante; no se ha probado con la placa real ni en la red del centro. La plataforma está en desarrollo y puede cambiar. Ver <i>VERIFICAR.md</i>.</div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🧠</span> Qué es la placa AI</h3>
+
+    <p>Hasta ahora has trabajado con la ESP32 STEAMakers: una placa que ejecuta <b>tu</b> programa. La placa AI tiene el mismo formato (conectores para módulos G-V-S y compatible con shields de Arduino UNO), pero su cerebro es otro, el <b>ESP32-S3</b>, y está pensada para hablar con un <b>agente de inteligencia artificial</b>: un asistente al que le hablas y que te contesta con voz.</p>
+    <div class="note info"><b>Idea clave.</b> La inteligencia no está dentro de la placa. La placa escucha, envía el audio por Wi-Fi y reproduce lo que le llega. El agente funciona en los servidores de la plataforma (según el manual, mantenidos por Keyestudio). Sin Wi-Fi, no hay agente.</div>
+    <figure class="fig"><img src="img/d_n5_flujo.png" alt="Esquema del viaje de la voz: tú, la placa AI, la red Wi-Fi y la plataforma con el agente"><figcaption>De la voz a la respuesta, en cuatro pasos. Esquema simplificado a partir de la descripción del manual y de la web del fabricante.</figcaption></figure>
+    <h4>El cerebro: ESP32-S3</h4>
+    <table class="t"><tr><th>Característica</th><th>Dato de la placa AI</th><th>Qué significa para ti</th></tr><tr><td>Procesador</td><td>Xtensa LX7 de doble núcleo y 32 bits, hasta 240 MHz</td><td>Es más potente que el de la ESP32 STEAMakers: puede encargarse del audio y de la pantalla a la vez.</td></tr><tr><td>Memoria</td><td>512 KB de SRAM y 384 KB de ROM; flash y PSRAM de hasta 16 MB según el módulo</td><td>Hace falta memoria para manejar sonido y gráficos.</td></tr><tr><td>Comunicaciones</td><td>Wi-Fi de 2,4 GHz (802.11 b/g/n) y Bluetooth 5 de bajo consumo</td><td>Solo redes de 2,4 GHz. Una red de 5 GHz no sirve.</td></tr><tr><td>USB</td><td>Dos conectores USB-C: uno para programar y otro OTG</td><td>Usa un cable <b>de datos</b>: hay cables que solo cargan.</td></tr><tr><td>Alimentación</td><td>USB-C o conector redondo de 7 a 12 V de corriente continua</td><td>Una fuente externa no sirve para programar.</td></tr></table>
+    <p class="small">Fuente: Manual «ESP32 STEAMakers AI» (ardutaller.es y franciscojose.es, con Innova Didactic). El valor de PSRAM varía según el módulo concreto de cada placa.</p>
+    <div class="note warn"><b>Dato pendiente de comprobar.</b> El manual y la web del fabricante no coinciden en todo (por ejemplo, el manual describe el micrófono y el amplificador como I2S y la web como «SPI»). Lo que veas en tu placa manda; anota cualquier diferencia en tu porfolio.</div>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">📦</span> Qué trae el kit</h3>
+
+    <p>Para que el agente pueda hablar y escucharte hacen falta cinco elementos, según la web del fabricante:</p>
+    <ul><li>La <b>placa ESP32 STEAMakers AI</b>.</li><li>Una <b>pantalla TFT</b> de 240 × 240 píxeles.</li><li>Un <b>micrófono</b>.</li><li>Un <b>amplificador</b> de audio.</li><li>Un <b>altavoz</b>.</li></ul>
+    <figure class="fig"><img src="img/ai_montaje.png" alt="Placa AI con la pantalla TFT, el micrófono, el amplificador y el altavoz conectados"><figcaption>Montaje completo del kit: pantalla sobre la placa, micrófono y amplificador conectados con cable, y altavoz. Fuente: manual de la placa AI (ardutaller.es / Innova Didactic).</figcaption></figure>
+    <div class="note warn"><b>Antes de montar.</b> Monta los módulos con la placa <b>desconectada</b> y comprueba la polaridad (el cable rojo y el negro del altavoz, y el rotulado de cada pin). Revisa el montaje con la <a href="seguridad.html">lista de comprobación</a> antes de enchufar.</div>
+    <p>Según el manual, el micrófono de ejemplo es un <b>INMP441</b> (omnidireccional, salida digital) y el amplificador un <b>MAX98357A</b>. Comprueba qué modelo trae tu kit mirando la serigrafía de cada módulo.</p>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🔌</span> Conexiones y pines</h3>
+
+    <p>Esta es la parte donde más se parece a tu placa de siempre, y donde más cambia: el chip es otro, así que <b>los números de pin no coinciden</b> con los de la ESP32 STEAMakers. Guíate siempre por el rótulo de la placa y por este mapa.</p>
+    <figure class="fig"><img src="img/ai_pinout.png" alt="Mapa de pines de la placa ESP32 STEAMakers AI: conectores digitales, analógicos, I2C, micrófono, altavoz, pantalla TFT y tarjeta SD"><figcaption>Pinout de la ESP32 STEAMakers AI (ESP32-S3 WROOM-1). Documentado por Fede Coca; reproducido del manual de la placa.</figcaption></figure>
+    <h4>Tabla de equivalencias de los conectores</h4>
+    <table class="t"><tr><th>Conector rotulado</th><th>Pin del ESP32-S3</th><th>Nota</th></tr><tr><td>D2 · D3</td><td>IO20 · IO21</td><td>Son los pines de la pantalla TFT: ocupados si la pantalla está conectada.</td></tr><tr><td>D4 · D5 · D6 · D7</td><td>IO38 · IO40 · IO41 · IO42</td><td>También los usa la pantalla TFT.</td></tr><tr><td>D8 · D9</td><td>IO47 · IO48</td><td>Libres.</td></tr><tr><td>D10 · D11 · D12 · D13</td><td>IO10 · IO11 · IO13 · IO12</td><td>Libres. En el estándar UNO son los pines de SPI.</td></tr><tr><td>RX/D0 · TX/D1</td><td>IO18 · IO17</td><td>Conectores azules; sirven también para comunicación serie.</td></tr><tr><td>A0 · A1 · A2 · A3</td><td>IO2 · IO3 · IO14 · IO19</td><td>Entradas analógicas. A3 es además la conexión rápida de tres pines.</td></tr><tr><td>SDA · SCL (bus I2C)</td><td>IO8 · IO9</td><td>Para pantallas y sensores I2C.</td></tr><tr><td>Micrófono</td><td>IO4 · IO5 · IO6 (más 3V3 y GND)</td><td>Conector azul de cinco pines.</td></tr><tr><td>Altavoz / amplificador</td><td>IO7 · IO15 · IO16 (más 3V3 y GND)</td><td>Conector azul de cinco pines.</td></tr></table>
+    <div class="note warn"><b>Con la pantalla conectada, pierdes pines.</b> El propio mapa lo avisa: los pines sombreados (D2 a D7, es decir, IO20, IO21, IO38, IO40, IO41 e IO42) no están disponibles para otro uso cuando hay una pantalla TFT conectada. Para tus sensores usa D8 a D13, los analógicos y el bus I2C.</div>
+    <h4>Otros elementos de la placa</h4>
+    <ul><li><b>Botón Reset</b>: reinicia la placa, como desenchufarla y volver a enchufarla.</li><li><b>Botón Boot</b>: para ciertos procesos de programación.</li><li><b>Conectores G-V-S</b>: negro (GND), rojo (alimentación) y amarillo (señal), como en la placa de siempre.</li><li><b>Ranura de tarjeta SD</b> por SPI.</li></ul>
+    <p class="small">Fuente: Manual «ESP32 STEAMakers AI» (ardutaller.es y franciscojose.es, con Innova Didactic). Los pines IO se han leído del mapa de pines del manual; si alguno no coincide con tu placa, confía en la serigrafía y avisa.</p>
+    <details class="paso"><summary>🔎 Para pensar: ¿por qué importa que el pin cambie?</summary><div class="in"><p>En N1 y N2 usabas IO26 para un sensor digital. En la placa AI, IO26 ya no existe como conector: el equivalente cómodo sería D8 (IO47). Si copias un programa de la ESP32 STEAMakers sin cambiar el pin, el sensor no responderá y el programa no dará ningún error. Es uno de los fallos más típicos al cambiar de placa.</p></div></details>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🚀</span> Puesta en marcha paso a paso</h3>
+
+    <p>Seguimos el proceso que describe la web del fabricante. Hazlo en orden y marca cada paso cuando lo completes.</p>
+    <h4>1 · Preparación</h4>
+    <ol class="steps"><li>Necesitas un ordenador (Windows, macOS o Linux), una red Wi-Fi de 2,4 GHz, un cable USB-C <b>de datos</b> y la placa.</li><li>Instala el controlador <b>CH340</b> desde la herramienta web de volcado de firmware del fabricante (flash.keyestudio.com). Conecta la placa por USB-C y comprueba que el ordenador la detecta.</li><li>Monta el micrófono, el amplificador, el altavoz y la pantalla con la placa <b>desconectada</b>.</li></ol>
+    <h4>2 · Firmware</h4>
+    <p>La placa necesita un firmware propio para trabajar con la plataforma de agentes. Se carga desde el navegador, sin instalar nada más: en flash.keyestudio.com elige la placa, el puerto USB y la última versión del firmware, y pulsa para cargarlo. <b>No desconectes la placa ni cierres el navegador</b> mientras dure la carga.</p>
+    <div class="note info"><b>Importante.</b> Cargar este firmware sustituye el programa que tuviera la placa. Si luego quieres volver a programarla con bloques desde STEAMakersBlocks, se carga el programa normalmente con el Connector, sin necesidad del firmware de agentes.</div>
+    <h4>3 · Conectar la placa a tu Wi-Fi</h4>
+    <ol class="steps"><li>Reinicia la placa con el botón Reset o desconectando y conectando el USB.</li><li>La pantalla muestra dos datos: <b>Connect to</b> (el nombre de una red Wi-Fi que crea la propia placa) y <b>Browser</b> (una dirección IP).</li><li>Con el móvil u ordenador, conéctate a esa red de la placa y abre la dirección IP en el navegador.</li><li>Introduce el nombre y la clave de la Wi-Fi que vas a usar.</li><li>Reinicia otra vez: si todo ha ido bien, la pantalla mostrará un <b>código de 6 dígitos</b>. Lo necesitarás en el paso siguiente.</li></ol>
+    <div class="note warn"><b>La clave de la Wi-Fi no va al porfolio.</b> Al hacer capturas, tápala.</div>
+    <div class="note warn"><b>Dato pendiente de comprobar.</b> La red del centro («AndaRed IoT») filtra por MAC. Antes de seguir, entrega al profesor la MAC de tu placa AI (se obtiene como en N3) para que la dé de alta. Está por comprobar si la red permite el tráfico que necesita la plataforma; si la placa no llega a conectar, avisa al profesor antes de cambiar nada.</div>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🤖</span> Tu primer agente</h3>
+
+    <p>Un <b>agente</b> es un asistente con una forma de ser que tú decides. No hace falta programar: se configura en la plataforma. Estas son las opciones que ofrece la consola (comprobadas al crear un agente de prueba).</p>
+    <div class="note warn"><b>Cuidado con los valores por defecto.</b> Un agente nuevo viene en <b>chino</b>, con voz china y modelo ChatGLM. Si no lo cambias, la placa te hablará en chino. Lo primero que hay que hacer es elegir <b>Español</b> y una voz en español.</div>
+    <table class="t"><tr><th>Opción</th><th>Qué es</th><th>Qué ofrece la consola</th></tr><tr><td>Nombre y rol</td><td>Quién es y para qué sirve el agente. La descripción del rol es obligatoria (máximo 2000 caracteres).</td><td>Hay plantillas de rol de ejemplo (entre ellas «Spanish» y «English Tutor»). Tras elegir una, vuelve a comprobar la voz.</td></tr><tr><td>Idioma del diálogo</td><td>En qué idioma escucha y habla.</td><td>Inglés, chino, español, japonés, francés, alemán, portugués y árabe.</td></tr><tr><td>Tipo de voz</td><td>Cómo suena.</td><td>En español: Diana, Lucía, Sofía, Daniel, y con acento de España Elvira, Ximena y Álvaro; Jorge es mexicano.</td></tr><tr><td>Modelo de lenguaje</td><td>El modelo que genera las respuestas.</td><td>Cuatro: glm-4-flash, deepseek-chat, doubao-seed-1-6-flash y qwen3-max. Los cuatro son de proveedores chinos.</td></tr><tr><td>Ajustes avanzados</td><td>Velocidad de reconocimiento, velocidad de habla y tono de la voz.</td><td>Opcionales; por defecto, normal.</td></tr><tr><td>Configuración MCP</td><td>Un punto de conexión para que el agente use herramientas externas.</td><td>Genera una dirección con un token secreto. No lo compartas ni lo pegues en tu porfolio. Lo usaremos más adelante.</td></tr></table>
+    <h4>Pasos</h4>
+    <ol class="steps"><li>Entra en la consola de la plataforma (ai.keyestudio.com) con la cuenta que indique el profesor.</li><li>En <b>consola → agentes</b> pulsa «Crear agente» y ponle un nombre.</li><li>Pulsa «Configurar rol»: elige idioma <b>Español</b>, una voz en español, escribe la descripción del rol y elige el modelo. Pulsa <b>Guardar</b>.</li><li>Pulsa «Añadir dispositivo» e introduce el <b>código de verificación de 6 dígitos</b> que muestra la pantalla de tu placa.</li><li>Habla junto al micrófono. Prueba con un saludo y comprueba que el agente te contesta.</li><li>Después, en «Diálogo histórico» podrás releer la conversación.</li></ol>
+    <div class="note warn"><b>Dato pendiente de comprobar.</b> Aún no hemos hablado con un agente a través de una placa real: está pendiente de la prueba con la placa. El manual habla de dar de alta la MAC, pero la consola pide el código de 6 dígitos, así que el manual puede estar desfasado.</div>
+    <div class="note info"><b>Dos agentes distintos con la misma placa.</b> Cambiar el rol o el tono cambia la personalidad sin tocar la placa. Es la base del reto final: un asistente pensado para un colectivo concreto.</div>
+    <h4>Cómo trabajamos en clase</h4>
+    <p>La cuenta de la plataforma es la del profesor y <b>cada grupo tiene su propio agente</b>, que se vincula con el código de 6 dígitos de su placa. El profesor puede leer el «Diálogo histórico» de cada agente, así que <b>lo que se dice delante de la placa no es privado</b>.</p>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🔒</span> Privacidad y límites</h3>
+
+    <p>Hablar con un agente significa que <b>tu voz sale de la placa y viaja por Internet</b> hasta unos servidores que no controlas. Antes de usarlo, conviene saber qué se sabe y qué no.</p>
+    <table class="t"><tr><th>Lo que consta</th><th>Lo que no hemos podido comprobar</th></tr><tr><td>El manual dice que los servidores de IA están mantenidos por Keyestudio y que se pueden usar sin pagar cuota mensual.</td><td>Dónde se procesa y se guarda tu voz y durante cuánto tiempo.</td></tr><tr><td>Los cuatro modelos de lenguaje que ofrece la consola son de proveedores chinos, y el pie de la consola muestra un registro ICP chino.</td><td>Si las conversaciones se usan para mejorar el sistema o se comparten con terceros.</td></tr><tr><td>El profesor, como titular de la cuenta, puede leer el historial de cada conversación.</td><td>Los límites de uso y la política de privacidad: no hemos encontrado ninguna publicada.</td></tr></table>
+    <div class="note warn"><b>Reglas.</b> No digas tu nombre completo, el de otras personas, direcciones, teléfonos ni datos de salud. No grabes a nadie sin su permiso. Recuerda que el profesor puede leer el historial. Si algo que le cuentes al agente no lo pondrías en un cartel del pasillo, no se lo cuentes.</div>
+    <h4>Tu investigación</h4>
+    <p>Busca en la plataforma y en su documentación y rellena la tabla. Si no encuentras un dato, escribe «no consta»: también es un resultado.</p>
+    <table class="t ficha"><tr><th>Pregunta</th><th>Respuesta</th><th>Dónde la has encontrado</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table>
+    <p>Preguntas para tu tabla: ¿quién es la empresa responsable?, ¿dónde se guardan los datos?, ¿se guarda el audio?, ¿hay límite de uso?, ¿en qué país están los servidores del modelo que has elegido?</p>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🧪</span> Prácticas</h3>
+
+    <p>Las tres prácticas no tienen una solución única: lo que cuenta es que pruebes, anotes lo que pasa y lo razones.</p>
+    <h4>P1 · Comprobar que funciona</h4>
+    <p>Saluda al agente y pregúntale quién es y qué sabe hacer. Anota en el porfolio la hora, lo que dijiste y lo que contestó. Si no responde, repasa por orden: ¿la placa tiene Wi-Fi?, ¿el micrófono está bien conectado?, ¿el altavoz suena?, ¿el agente está vinculado?</p>
+    <h4>P2 · Tres personalidades, la misma pregunta</h4>
+    <p>Crea tres agentes con roles y tonos muy distintos y hazles la misma pregunta. Rellena la tabla y compara.</p>
+    <table class="t ficha"><tr><th>Agente (rol y tono)</th><th>Pregunta</th><th>Qué contesta</th><th>Qué cambia respecto a los otros</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table>
+    <h4>P3 · Ponlo a prueba</h4>
+    <p>Un agente suena seguro aunque se equivoque. Hazle preguntas cuya respuesta ya conoces y clasifica lo que contesta.</p>
+    <table class="t ficha"><tr><th>Pregunta</th><th>Tipo (cálculo, dato local, dato inventado…)</th><th>Respuesta correcta</th><th>Respuesta del agente</th><th>¿Acierta?</th></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></table>
+    <p>Ideas para la tabla: una cuenta sencilla, algo del instituto que no está en Internet, una pregunta con una trampa («¿en qué año fue el IES Murillo campeón del mundo de robótica?») y una pregunta sobre un dato que cambia con el tiempo.</p>
+    <div class="note info"><b>Qué se evalúa aquí.</b> No que el agente acierte, sino que <b>tú</b> detectes cuándo no se le puede creer y razones por qué.</div>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">🔁</span> Retos</h3>
+
+    <p>Hazlos con tu agente. Cada nivel incluye al anterior.</p><div class="retos"><div class="reto b"><div class="tag">Básico</div><h4>Un agente con carácter</h4><p>Crea un agente para un colectivo concreto (por ejemplo, una persona mayor, un niño de primaria o un visitante del instituto) y escribe cinco preguntas con las que lo probarías.</p></div><div class="reto m"><div class="tag">Medio</div><h4>Compara y justifica</h4><p>Haz las mismas cinco preguntas con dos configuraciones distintas (rol, tono o modelo) y explica con datos cuál sirve mejor para tu colectivo y por qué.</p></div><div class="reto p"><div class="tag">Pro</div><h4>Rompe tu agente</h4><p>Encuentra una pregunta con la que tu agente falle, ofensiva o inventada, y cambia su rol o su tono para corregirlo. Documenta el antes y el después.</p></div></div>
+  </div>
+  <div class="card">
+    <h3 class="sec-title"><span class="ico">📓</span> Qué anotar en el porfolio</h3>
+
+    <ul><li>Foto del montaje completo y de la pantalla con el código de 6 dígitos (sin claves de Wi-Fi).</li><li>La MAC de tu placa y cómo la obtuviste.</li><li>La configuración de tu agente: nombre, rol, lenguaje y tono, modelo.</li><li>Las tablas de P2 y P3 y tu investigación sobre privacidad.</li><li>Un fallo que tuvisteis y cómo lo localizasteis.</li><li>Una conclusión de cinco líneas: qué te ha parecido útil, qué te ha preocupado y qué cambiarías.</li></ul>
+  </div>
+  <div class="card quiz" data-id="n5">
+    <h3 class="sec-title"><span class="ico">✅</span> Comprueba lo que has aprendido</h3>
+    <div class="q" data-ans="b" data-why="El agente funciona en los servidores de la plataforma. La placa escucha, envía el audio por Wi-Fi y reproduce la respuesta." data-hint="Piensa en qué ocurre si desenchufas el router."><p>1. ¿Dónde está la inteligencia artificial del agente?</p><label><input type="radio" name="n5q1" value="a"> Dentro del ESP32-S3 de la placa.</label><label><input type="radio" name="n5q1" value="b"> En los servidores de la plataforma, a los que la placa llega por Wi-Fi.</label><label><input type="radio" name="n5q1" value="c"> En el micrófono.</label></div><div class="q" data-ans="c" data-why="La placa solo se conecta a redes de 2,4 GHz. Una red de 5 GHz no sirve." data-hint="Mira la tabla de características del ESP32-S3."><p>2. Tu móvil comparte una red Wi-Fi en dos bandas. ¿Cuál debe usar la placa?</p><label><input type="radio" name="n5q2" value="a"> La de 5 GHz, porque es más rápida.</label><label><input type="radio" name="n5q2" value="b"> Cualquiera de las dos.</label><label><input type="radio" name="n5q2" value="c"> La de 2,4 GHz.</label></div><div class="q" data-ans="a" data-why="El chip es otro y los números de pin cambian. Hay que usar el rótulo de la placa y el mapa de pines." data-hint="Compara IO26 con la tabla de equivalencias."><p>3. Copias a la placa AI un programa de la ESP32 STEAMakers que lee un sensor en IO26. ¿Qué es lo más probable?</p><label><input type="radio" name="n5q3" value="a"> Que el sensor no responda, aunque el programa no dé ningún error.</label><label><input type="radio" name="n5q3" value="b"> Que funcione igual.</label><label><input type="radio" name="n5q3" value="c"> Que la placa se estropee.</label></div><div class="q" data-ans="b" data-why="Con una pantalla TFT conectada, los pines D2 a D7 (IO20, IO21, IO38, IO40, IO41 e IO42) no están disponibles para otro uso." data-hint="Mira el aviso rojo del mapa de pines."><p>4. Con la pantalla TFT conectada, ¿qué pines no puedes usar para tus sensores?</p><label><input type="radio" name="n5q4" value="a"> Los analógicos A0 a A3.</label><label><input type="radio" name="n5q4" value="b"> Los conectores D2 a D7.</label><label><input type="radio" name="n5q4" value="c"> Ninguno.</label></div><div class="q" data-ans="c" data-why="Un agente puede sonar seguro y equivocarse. Hay que comprobar las respuestas con datos que se conocen." data-hint="Recuerda la práctica P3."><p>5. El agente te da un dato con total seguridad. ¿Qué debes hacer antes de fiarte?</p><label><input type="radio" name="n5q5" value="a"> Nada: si suena seguro, es correcto.</label><label><input type="radio" name="n5q5" value="b"> Preguntárselo otra vez al mismo agente.</label><label><input type="radio" name="n5q5" value="c"> Contrastarlo con una fuente fiable.</label></div><div class="q" data-ans="b" data-why="La voz sale de la placa y viaja por Internet a servidores que no controlas. Conviene no dar datos personales." data-hint="Piensa en dónde se procesa la voz."><p>6. ¿Qué es mejor no contarle a un agente de la plataforma?</p><label><input type="radio" name="n5q6" value="a"> Qué asignatura te gusta.</label><label><input type="radio" name="n5q6" value="b"> Tu nombre completo, tu dirección o datos de salud.</label><label><input type="radio" name="n5q6" value="c"> Qué hora es.</label></div>
+    <p><button type="button" class="chk">Comprobar</button><span class="score"></span></p>
+  </div>
+</section>
+
+<div class="pager"><a href="n4.html">← N4 · ESP-NOW</a></div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Material de <b>Robótica y Fabricación Digital II</b> · IES Murillo (Sevilla). Autor: Juan Antonio Pérez Rodríguez.
+    Textos, programas y código bajo licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es">CC BY-NC-SA 4.0</a>.</p>
+  </div>
+</footer>
+<script src="assets/app.js?v=890831c4"></script>
+</body>
+</html>

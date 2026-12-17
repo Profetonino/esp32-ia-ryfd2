@@ -26,7 +26,7 @@
     <a href="pi.html" class="on" aria-current="page">PI · Sensores + actuadores</a>
     <a href="n3.html">N3 · Servidor web</a>
     <a href="n4.html">N4 · ESP-NOW</a>
-    <span class="soon" title="Próximamente">N5 · Placa AI</span>
+    <a href="n5.html">N5 · Placa AI</a>
     <span class="soon" title="Próximamente">N6 · Agentes con IA</span>
     <span class="soon" title="Próximamente">Reto final</span>
   </div>
@@ -37,6 +37,7 @@
   <h2 class="lvl"><span class="badge">PI</span> Sensores + actuadores</h2>
   <p class="lead">Después del repaso toca construir. En estas prácticas combinas varios sensores y actuadores, guardas estados en variables, calibras con medidas y decides con umbrales. Son las que más se parecen a un proyecto real y las que mejor preparan para el servidor web, ESP-NOW y la placa con IA.</p>
   <div class="row"><span class="pill">⏱️ 3–4 sesiones</span><span class="pill">3 prácticas + I2C</span><span class="pill">Esquema → programa → reto</span></div>
+  <div class="note warn"><b>Borrador para el profesor.</b> Montajes y programas no están probados con la placa real. Los esquemas de cuatro módulos son densos: revísalos con el módulo delante. Ver <i>VERIFICAR.md</i>.</div>
   <div class="card">
     <h3 class="sec-title"><span class="ico">🧭</span> Cómo se trabaja</h3>
 
@@ -91,6 +92,7 @@
 
     <p>El siguiente paso son los sensores y las pantallas que se conectan por <b>I2C</b>: dos hilos de datos (SDA y SCL) más alimentación, y un bus que permite varios dispositivos a la vez. La placa tiene un bloque de conectores I2C con GND, V, SDA y SCL, y el editor tiene bloques de <b>Visualización</b> para pantallas OLED y LCD.</p>
     <p>En el taller hay sensores de CO₂ y de pulso, y pantallas OLED y LCD. Las prácticas se plantearán igual que las anteriores: <b>medir</b> (CO₂ o pulso), <b>mostrar</b> en la pantalla y <b>avisar</b> con LED o zumbador al pasar un umbral.</p>
+    <div class="note warn"><b>Para el profesor.</b> Pendiente de decidir los modelos concretos de los sensores I2C y la alimentación de la pantalla LCD, que debe comprobarse en la placa. Ver <i>VERIFICAR.md</i>.</div>
   </div>
   <div class="card">
     <h3 class="sec-title"><span class="ico">✅</span> Evaluación</h3>
